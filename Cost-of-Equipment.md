@@ -1,0 +1,14 @@
+|                      | Cost (USD) | Bandwidth | Sample Rate                     | Sample Method | Comment                                                                                         |
+|----------------------|------------|-----------|---------------------------------|---------------|-------------------------------------------------------------------------------------------------|
+| LeCroy WavePro 715Zi | 25000      | 1.5GHz    | 20 GS/s on 2 Ch 10 GS/s on 4 Ch | Asynchronous  | High-end scope Comparable to those scopes use in Inspector SCA or DPA workstation Rich features |
+| Picoscope 5204       | 3000       | 250MHz    | 1 GS/s                          | Asynchronous  | Popular scope                                                                                   |
+| OpenADC              | <200       | 120 MHz   | 105 MS/s                        | Synchronous   | Can customized for SCA Newest features can be program into FPGA controller                      |
+| Redpitaya Edu pack   | 289        | 50 MHz    | 125 MS/s                        | Synchronous   | Can customized for SCA                                                                          |
+
+> For the scope the FPGA or ASIC is needed, we need to capture at a very fast rate, even something like the HackRF software would be very boarderline on the capture speed. The objective is to capture on every clock edge - so even a 7.37MHz needs at least 7.37 MS/s, but 4x clock rate is more suitable, requiring 29.4 MS/s. This isn't even for a medium-speed ARM type device (In raspberry pi or beaglebone)! It's possible to use Software Defined Radio (SDR) tools, but it's far from ideal, and you'll be limited in your attack targets. The SDR tools without an FPGA cannot perform the advanced pattern-based trigger, and may not even support a basic edge-type trigger. In addition the FPGA adds a lot of features such as triggering based on analog pattern and super high resolution glitch generation which is impossible without the FPGA.
+
+> Red Pitaya is a pretty nice development environment! Unfortunately, it still cannot be used as-is. The front-end of current framework OpenADC adds up to +55dB gain which is software adjustable, whereas the Red Pitaya has only a fixed small range which would require an external amplifier. The OpenADC also has a huge analog bandwidth (beyond the sample rate for undersampling applications, which the synchronous sampling can exploit), whereas the Red Pitaya limits you to the Nyquist rate.
+
+More information about basic scope can be found at 
+* http://circuitcellar.com/cc-blog/evaluating-oscilloscopes-part-1/
+* http://www.tek.com/document/online/primer/xyzs-scopes/ch3/evaluating-oscilloscopes#C3section1
